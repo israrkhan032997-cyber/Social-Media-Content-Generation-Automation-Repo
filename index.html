@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Devsil Post Studio</title>
+<meta name="claude:search" content="Devsil Post Studio is a social media control panel. You write a short description, choose a full poster or your own image, pick Facebook, Instagram, LinkedIn or X, and watch the posts being designed and published. It has a composer with live platform previews, a post history table and a connections page. Looks like a teal and navy SaaS dashboard, similar to Buffer or Hootsuite.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F6F8;--sf:#fff;--ink:#0B2F44;--mut:#587283;--line:#DAE5EA;--teal:#2FBFC9;--deep:#14607F;--navy:#0B2F44;--ok:#17855C;--warn:#B96A12;--bad:#C93C3C;--tint:#E4F6F8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081822;--sf:#0E2432;--ink:#E7F1F5;--mut:#8DA8B7;--line:#1C3949;--tint:#12384A;--navy:#06121A;--ok:#3CC693;--warn:#E7A44E;--bad:#EE7474}}
+:root[data-theme="dark"]{--bg:#081822;--sf:#0E2432;--ink:#E7F1F5;--mut:#8DA8B7;--line:#1C3949;--tint:#12384A;--navy:#06121A;--ok:#3CC693;--warn:#E7A44E;--bad:#EE7474}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#DCEBF1;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;font-weight:800;font-size:17px;color:#fff}
+.brand img{width:36px;height:36px;border-radius:9px}
+.brand small{display:block;font-weight:500;font-size:12px;color:#8DB3C2}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#B9D2DC;text-decoration:none;font-weight:600}
+nav a:hover{background:rgba(255,255,255,.07)}nav a.on{background:var(--teal);color:#06303A}
+nav svg{width:18px;height:18px;flex:none}
+.side-foot{margin-top:auto;font-size:12.5px;color:#8DB3C2;padding:12px;border-top:1px solid rgba(255,255,255,.1)}
+main{padding:28px clamp(16px,3vw,40px) 60px;min-width:0}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:var(--tint);color:var(--deep);font-weight:700;font-size:12.5px}
+.pill.ok{background:rgba(23,133,92,.14);color:var(--ok)}.pill.bad{background:rgba(201,60,60,.13);color:var(--bad)}.pill.warn{background:rgba(185,106,18,.14);color:var(--warn)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat b{display:block;font-size:28px;font-weight:800;line-height:1.1}.stat span{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:18px;align-items:start}
+label.l{display:block;font-weight:700;margin:16px 0 7px}label.l:first-child{margin-top:0}
+textarea{width:100%;min-height:112px;resize:vertical;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);line-height:1.5}
+.hint{color:var(--mut);font-size:13px;margin:6px 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:9px;border-radius:9px;font-weight:700;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--deep);box-shadow:0 1px 4px rgba(11,47,68,.14)}
+.drop{display:none;margin-top:10px;border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mut)}
+.drop.show{display:block}.drop img{max-width:100%;max-height:150px;border-radius:8px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line);border-radius:99px;background:var(--sf);cursor:pointer;font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{border-color:var(--teal);background:var(--tint);color:var(--deep)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--line)}.chip[aria-pressed=true] i{background:var(--teal)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:10px}
+.sw button{width:46px;height:26px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none}
+.sw button::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.sw button[aria-pressed=true]{background:var(--teal)}.sw button[aria-pressed=true]::after{left:23px}
+.btn{width:100%;margin-top:18px;padding:13px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--deep),#1B8DA6);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}.btn.sm{width:auto;margin:0;padding:9px 16px}
+.steps{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:8px}
+.steps li{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}
+.steps li b{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none}
+.steps li.run{color:var(--ink);font-weight:700}.steps li.run b{border-color:var(--teal);border-top-color:transparent;animation:sp .8s linear infinite}
+.steps li.done{color:var(--ink)}.steps li.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+@keyframes sp{to{transform:rotate(360deg)}}
+.prev{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.pc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--sf)}
+.pc.tall{grid-row:span 2}
+.pc h3{margin:0;padding:10px 12px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pc h3 small{color:var(--mut);font-weight:600}
+.poster{container-type:inline-size;position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#0B2F44,#14607F)}
+.poster .in{position:absolute;inset:0;padding:6cqw;display:flex;flex-direction:column;justify-content:center;gap:2.4cqw}
+.poster img.lg{width:11cqw;height:11cqw;border-radius:2cqw;position:absolute;left:6cqw;top:5cqw}
+.poster .in.has{padding-top:20cqw}
+.poster h4{margin:0;font-size:7.2cqw;line-height:1.12;font-weight:800;max-width:82cqw}
+.poster p{margin:0;font-size:3.6cqw;line-height:1.3;color:#DDF2F5;max-width:78cqw}
+.poster .bar{width:9cqw;height:.8cqw;background:var(--teal);border-radius:9px}
+.poster.photo{display:grid}.poster.photo .ph{background-size:cover;background-position:center}
+.poster.photo.land{grid-template-columns:1fr 1fr}.poster.photo.port{grid-template-rows:55% 45%}
+.poster.photo .in{position:relative;inset:auto;background:#0B2F44}
+.cap{padding:10px 12px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);white-space:pre-wrap;max-height:120px;overflow:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}th{color:var(--mut);font-weight:700;font-size:13px}
+.scroll{overflow-x:auto}
+.empty{padding:34px 10px;text-align:center;color:var(--mut)}
+.conn{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.conn:last-of-type{border-bottom:0}.conn b{display:block}.conn span.s{color:var(--mut);font-size:13.5px}
+input.t{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.view{display:none}.view.on{display:block}
+.login{position:fixed;inset:0;background:var(--navy);display:grid;place-items:center;z-index:9;padding:20px}.login .card{width:min(420px,100%)}.login h1{font-size:22px;margin-top:12px}.link{background:none;border:0;color:var(--deep);font-weight:700;cursor:pointer;margin-top:12px;padding:6px 0;width:100%}.real{width:100%;display:block}.pc .st{padding:0 12px 10px}
+.toast{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:12px 16px;border-radius:11px;box-shadow:0 8px 28px rgba(0,0,0,.25);transform:translateY(120px);transition:transform .25s;max-width:340px;z-index:5}
+.toast.show{transform:none}
+@media (max-width:1040px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.brand{padding:0 10px 0 0}nav{display:flex;gap:4px;overflow-x:auto}.side-foot{display:none}.prev{grid-template-columns:1fr}.pc.tall{grid-row:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><img id="bl" alt="Devsil logo"><div>Devsil<small>Post Studio</small></div></div>
+  <nav aria-label="Main">
+    <a href="#create" data-v="create"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Create post</a>
+    <a href="#history" data-v="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Post history</a>
+    <a href="#connections" data-v="connections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>Connections</a>
+  </nav>
+  <div class="side-foot">Workspace<br><b style="color:#fff">Devsil team</b></div>
+</aside>
+<main>
+<section class="view" id="v-create">
+  <header class="top"><div><h1>Create a post</h1><p class="sub">Describe what happened. We design, check and publish it for every platform.</p></div><span class="pill" id="modePill"><i class="dot"></i>Preview mode</span></header>
+  <div class="grid">
+    <div class="card">
+      <label class="l" for="desc">What happened?</label>
+      <textarea id="desc" placeholder="Example: Today we delivered our e-commerce project to a client."></textarea>
+      <p class="hint" id="cnt">Keep it short. One or two sentences work best.</p>
+      <label class="l">Post style</label>
+      <div class="seg" id="mode"><button type="button" aria-pressed="true" data-m="poster">AI full poster</button><button type="button" aria-pressed="false" data-m="image">My own image</button></div>
+      <div class="drop" id="drop"><label for="file" style="cursor:pointer;font-weight:700;color:var(--deep)">Choose an image</label><input id="file" type="file" accept="image/*" hidden><div id="fname">JPG or PNG. Text is placed away from faces.</div><img id="thumb" alt="" hidden></div>
+      <label class="l">Publish to</label>
+      <div class="chips" id="plats"></div>
+      <div class="sw"><div><b>Publish for real</b><div class="hint" style="margin:0">Off means preview only. Posting also needs publishEnabled on in n8n Config.</div></div><button type="button" id="live" aria-pressed="false" aria-label="Publish for real"></button></div>
+      <button class="btn" id="go" type="button">Create posts</button>
+    </div>
+    <div>
+      <div class="card" id="prog" hidden><ul class="steps" id="steps"></ul></div>
+      <div class="card" id="empty"><div class="empty"><b style="display:block;color:var(--ink);font-size:16px;margin-bottom:4px">Your previews appear here</b>Write a description and choose Create posts. Each platform gets its own layout and caption.</div></div>
+      <div class="prev" id="prev" hidden></div>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-history">
+  <header class="top"><div><h1>Post history</h1><p class="sub">Every post made from this browser.</p></div></header>
+  <div class="stats"><div class="card stat"><b id="s1">0</b><span>Posts created</span></div><div class="card stat"><b id="s2">0</b><span>Published</span></div><div class="card stat"><b id="s3">0</b><span>Previews only</span></div><div class="card stat"><b id="s4">0</b><span>Platform posts</span></div></div>
+  <div class="card scroll"><table><thead><tr><th>Post</th><th>Type</th><th>Platforms</th><th>Status</th><th>Created</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="hempty">No posts yet. Create your first post to see it here.</div></div>
+</section>
+<section class="view" id="v-connections">
+  <header class="top"><div><h1>Connections</h1><p class="sub">Accounts the automation publishes to. Tokens stay in n8n credentials.</p></div></header>
+  <div class="card" style="margin-bottom:18px"><div class="conn"><div><b>Facebook Page</b><span class="s">Israr AI Studio</span></div><span class="pill ok"><i class="dot"></i>Connected</span></div>
+  <div class="conn"><div><b>Instagram</b><span class="s">Professional account linked to the Page</span></div><span class="pill ok"><i class="dot"></i>Connected</span></div>
+  <div class="conn"><div><b>LinkedIn</b><span class="s">Israr Khan, personal profile</span></div><span class="pill ok"><i class="dot"></i>Connected</span></div>
+  <div class="conn"><div><b>X (Twitter)</b><span class="s">Needs paid API credits</span></div><span class="pill warn"><i class="dot"></i>Paused</span></div></div>
+  <div class="card"><b>Session</b><p class="hint" id="sinfo"></p><div style="margin-top:14px"><button class="btn sm" id="out" type="button">Sign out</button></div></div>
+</section>
+</main>
+</div>
+<div class="login" id="login" hidden><div class="card"><img id="ll" alt="Devsil logo" width="44" height="44" style="border-radius:10px"><h1>Sign in to Post Studio</h1><p class="sub">Connect to your Devsil automation in n8n.</p>
+<label class="l" for="lu">Workspace address</label><input class="t" id="lu" placeholder="https://yourname.app.n8n.cloud" inputmode="url" autocomplete="url">
+<label class="l" for="lk">Access key</label><input class="t" id="lk" type="password" autocomplete="current-password">
+<p class="hint" id="lerr" style="color:var(--bad)" role="alert"></p><button class="btn" id="lin" type="button">Sign in</button><button class="link" id="demo" type="button">Try the demo without signing in</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const LOGO='data:image/png;base64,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';document.getElementById('bl').src=LOGO;
+const P=[{k:'facebook',n:'Facebook',s:'1200 x 630',r:'1200/630'},{k:'instagram',n:'Instagram',s:'1080 x 1350',r:'1080/1350'},{k:'linkedin',n:'LinkedIn',s:'1200 x 627',r:'1200/627'},{k:'twitter',n:'X',s:'1600 x 900',r:'1600/900'}];
+const STEPS=['Reading your description','Choosing layout and tone','Designing every platform size','Checking overlap and readability','Writing captions','Publishing'];
+const $=s=>document.querySelector(s);const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mode='poster',live=false,img=null,sel=new Set(['facebook','instagram','linkedin']),hist=[],sess=null,file=null;
+try{hist=JSON.parse(localStorage.getItem('dv_hist')||'[]')}catch(e){}
+try{sess=JSON.parse(sessionStorage.getItem('dv_sess')||'null')}catch(e){}
+const save=()=>{try{localStorage.setItem('dv_hist',JSON.stringify(hist.slice(0,50)))}catch(e){}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3200)}
+function route(){const v=(location.hash||'#create').slice(1);const id=['create','history','connections'].includes(v)?v:'create';document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+id));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===id));if(id==='history')renderHist()}
+addEventListener('hashchange',route);
+function analyze(d){const t=d.toLowerCase();const w=(s,n)=>s.split(/\s+/).slice(0,n).join(' ');let k='update';
+ if(/deliver|launch|complet|finish|handed|go live|shipped|project/.test(t))k='delivery';else if(/hiring|vacanc|join us|opening/.test(t))k='hiring';else if(/meeting|office|team|workshop|session/.test(t))k='team';else if(/event|seminar|webinar|conference|celebrat|anniversar/.test(t))k='event';else if(/learn|lesson|experience|journey|story/.test(t))k='story';
+ const T={delivery:['Project delivered to our client','Another milestone completed by the Devsil team.','Delivery'],team:['Team update from the Devsil office','The team came together to plan and move forward.','Team update'],hiring:['Join the Devsil team','We are growing and looking for great people.','Hiring'],event:['A great day at Devsil','Moments from our latest event.','Event'],story:['A lesson from our journey','Sharing an experience from the Devsil team.','Experience'],update:['News from Devsil',w(d.replace(/\s+/g,' ').trim(),14),'Update']}[k];
+ return{k,h:T[0],s:T[1],type:T[2]}}
+function caps(a){const tg={delivery:'#ProjectDelivered #Devsil #SoftwareDevelopment',team:'#TeamDevsil #TeamWork #SoftwareCompany',hiring:'#Hiring #Devsil #Careers',event:'#Devsil #Event #TechCommunity',story:'#Devsil #Learning #TechLife',update:'#Devsil #SoftwareDevelopment'}[a.k];
+ return{facebook:a.h+'.\n\n'+a.s+'\n\n'+tg,instagram:a.h+'.\n'+a.s+'\n\n'+tg+' #Tech #Team',linkedin:a.h+'.\n\n'+a.s+' We are proud of the people behind it and excited for what comes next.\n\n'+tg,twitter:a.h+' '+tg.split(' ').slice(0,2).join(' ')}}
+function poster(a,p){const land=p.k!=='instagram';const lg='<img class="lg" src="'+LOGO+'" alt="">';
+ if(mode==='image'&&img)return '<div class="poster photo '+(land?'land':'port')+'" style="aspect-ratio:'+p.r+'"><div class="ph" style="background-image:url('+img+')"></div><div class="in has">'+lg+'<div class="bar"></div><h4>'+esc(a.h)+'</h4><p>'+esc(a.s)+'</p></div></div>';
+ return '<div class="poster" style="aspect-ratio:'+p.r+'">'+lg+'<div class="in has"><div class="bar"></div><h4>'+esc(a.h)+'</h4><p>'+esc(a.s)+'</p></div></div>'}
+function chips(){$('#plats').innerHTML=P.map(p=>'<button type="button" class="chip" aria-pressed="'+sel.has(p.k)+'" data-k="'+p.k+'"><i></i>'+p.n+'</button>').join('')}
+$('#plats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);chips()};
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#drop').classList.toggle('show',mode==='image')};
+$('#live').onclick=function(){live=!live;this.setAttribute('aria-pressed',live);$('#modePill').className='pill '+(live?'bad':'');$('#modePill').innerHTML='<i class="dot"></i>'+(live?'Live publishing':'Preview mode')};
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{img=r.result;file=f;$('#thumb').src=img;$('#thumb').hidden=false;$('#fname').textContent=f.name};r.readAsDataURL(f)};
+$('#desc').oninput=e=>{const n=e.target.value.trim().length;$('#cnt').textContent=n?n+' characters':'Keep it short. One or two sentences work best.'};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$('#go').onclick=async()=>{
+ const d=$('#desc').value.trim();
+ if(d.length<8){toast('Add a short description first, at least a few words.');$('#desc').focus();return}
+ if(!sel.size){toast('Choose at least one platform.');return}
+ if(mode==='image'&&!img){toast('Choose an image, or switch to AI full poster.');return}
+ const b=$('#go');b.disabled=true;b.textContent='Creating posts...';$('#empty').hidden=true;$('#prev').hidden=true;$('#prog').hidden=false;
+ const ul=$('#steps');ul.innerHTML=STEPS.map(s=>'<li><b></b>'+s+'</li>').join('');
+ const mark=n=>[...ul.children].forEach((li,i)=>{li.className=i<n?'done':i===n?'run':'';li.firstChild.textContent=i<n?'\u2713':''});
+ const a=analyze(d),ps=P.filter(p=>sel.has(p.k));let res=null,st=live?'Demo':'Preview';
+ try{
+  if(sess&&sess.base){
+   const fd=new FormData();fd.append('key',sess.key);fd.append('description',d);fd.append('mode',mode);fd.append('platforms',[...sel].join(','));fd.append('publish',live);
+   if(mode==='image'&&file)fd.append('image',file);
+   mark(0);const r=await fetch(sess.base+'/webhook/devsil-poster-post',{method:'POST',body:fd});
+   if(r.status===401)throw new Error('The access key is wrong. Sign out and sign in again.');
+   if(!r.ok)throw new Error('The workflow did not accept the request ('+r.status+'). Check that it is published in n8n.');
+   const jobId=(await r.json()).jobId,t0=Date.now();let j=null;
+   while(Date.now()-t0<480000){mark(Math.min(5,Math.floor((Date.now()-t0)/22000)));await wait(4000);
+    const s=await fetch(sess.base+'/webhook/devsil-poster-status?id='+encodeURIComponent(jobId));if(s.ok){j=await s.json();if(j.status&&j.status!=='running')break}}
+   if(!j||j.status==='running')throw new Error('Still running after 8 minutes. Open n8n, Executions, to see what happened.');
+   if(j.status==='failed')throw new Error(j.message||'The quality checks failed.');
+   res=j.results;st=j.status==='published'?'Published':j.status==='partial'?'Partial':'Preview';
+  }else{for(let i=0;i<STEPS.length;i++){mark(i);await wait(600)}}
+  mark(6);
+ }catch(e){
+  $('#prog').hidden=true;$('#empty').hidden=false;$('#empty').innerHTML='<div class="empty"><b style="display:block;color:var(--bad);font-size:16px;margin-bottom:4px">Posts were not created</b>'+esc(e.message.slice(0,500)).replace(/\n/g,'<br>')+'</div>';
+  hist.unshift({d,t:a.type,p:ps.map(p=>p.n),s:'Failed',at:Date.now()});save();b.disabled=false;b.textContent='Create posts';return}
+ const c=caps(a);
+ $('#prev').innerHTML=ps.map(p=>{const r=res&&res.find(x=>x.platform===p.k);
+  if(res&&!r)return '';
+  if(r)return '<div class="pc'+(p.k==='instagram'?' tall':'')+'"><h3>'+p.n+'<small>'+p.s+'</small></h3>'+(r.imageUrl?'<img class="real" src="'+esc(r.imageUrl)+'" alt="'+p.n+' post">':'')+'<div class="st"><span class="pill '+(r.ok&&st==='Published'?'ok':r.ok?'':'bad')+'">'+(st==='Preview'?'Preview':r.ok?'Published':'Failed')+'</span>'+(r.ok?'':' <span class="hint">'+esc(r.detail||'')+'</span>')+'</div><div class="cap">'+esc(r.caption||'')+'</div></div>';
+  return '<div class="pc'+(p.k==='instagram'?' tall':'')+'"><h3>'+p.n+'<small>'+p.s+'</small></h3>'+poster(a,p)+'<div class="cap">'+esc(c[p.k])+'</div></div>'}).join('');
+ $('#prev').hidden=false;
+ hist.unshift({d,t:a.type,p:ps.map(p=>p.n),s:st,at:Date.now()});save();b.disabled=false;b.textContent='Create posts';
+ toast(st==='Published'?'Published to '+ps.length+' platforms.':st==='Partial'?'Some platforms failed. See the cards.':st==='Demo'?'Demo run finished. Sign in with your workspace to publish.':'Previews ready. Switch on Publish for real to post.')};
+function renderHist(){const n=hist.length,pub=hist.filter(h=>h.s==='Published').length;$('#s1').textContent=n;$('#s2').textContent=pub;$('#s3').textContent=hist.filter(h=>h.s==='Preview'||h.s==='Demo').length;$('#s4').textContent=hist.reduce((x,h)=>x+h.p.length,0);
+ $('#hempty').hidden=n>0;const cl={Published:'ok',Failed:'bad',Partial:'warn'};
+ $('#rows').innerHTML=hist.map(h=>'<tr><td style="max-width:320px">'+esc(h.d.length>70?h.d.slice(0,70)+'...':h.d)+'</td><td>'+esc(h.t)+'</td><td>'+esc(h.p.join(', '))+'</td><td><span class="pill '+(cl[h.s]||'')+'">'+h.s+'</span></td><td>'+new Date(h.at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})+'</td></tr>').join('')}
+function afterAuth(){$('#login').hidden=true;$('#sinfo').textContent=sess.demo?'Demo mode. Nothing is published.':'Connected to '+sess.base;route()}
+$('#lin').onclick=()=>{const u=$('#lu').value.trim().replace(/\/+$/,''),k=$('#lk').value;if(!/^https:\/\/\S+$/.test(u)){$('#lerr').textContent='Enter the full workspace address, starting with https://';return}if(!k){$('#lerr').textContent='Enter your access key.';return}sess={base:u,key:k};try{sessionStorage.setItem('dv_sess',JSON.stringify(sess))}catch(e){}$('#lerr').textContent='';afterAuth()};
+$('#demo').onclick=()=>{sess={demo:true};try{sessionStorage.setItem('dv_sess',JSON.stringify(sess))}catch(e){}afterAuth()};
+$('#out').onclick=()=>{sess=null;try{sessionStorage.removeItem('dv_sess')}catch(e){}$('#lk').value='';$('#login').hidden=false};
+$('#ll').src=LOGO;chips();route();if(sess)afterAuth();else $('#login').hidden=false;
+</script>
+</body>
+</html>
